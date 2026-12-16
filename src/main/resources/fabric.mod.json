@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "Chunk Save Fix (UNOFFICIAL)",
+  "description": "An unofficial Fabric 1.21.1 port of Chunk Save Fix. Keeps eligible in-progress chunks in the shutdown save pass while retaining vanilla chunk-type and disk-write checks.",
+  "authors": [
+    "Hari",
+    "Askaban",
+    "elocindev",
+    "SuperCoder79"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/chunk-save-fix",
+    "sources": "https://github.com/JustHari01/ChunkSaveFix-1.21.1-Fabric-Port",
+    "issues": "https://github.com/JustHari01/ChunkSaveFix-1.21.1-Fabric-Port/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/chunksavefix_unofficial/icon.png",
+  "environment": "server",
+  "mixins": [
+    "chunksavefix_1_21_1_unofficial.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

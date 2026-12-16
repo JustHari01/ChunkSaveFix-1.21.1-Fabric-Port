@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+logs/
+crash-reports/
+*.log
+*.hprof
+src/main/resources/assets/chunksavefix_unofficial/icon-original.png
