@@ -47,6 +47,8 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 jar {
+    // Keep the local, gitignored design source out of the distributable mod JAR.
+    exclude 'assets/chunksavefix_unofficial/icon-original.png'
     from('LICENSE') {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
