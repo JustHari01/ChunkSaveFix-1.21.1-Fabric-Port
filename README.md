@@ -11,7 +11,7 @@ An unofficial Fabric port of Chunk Save Fix for Minecraft 1.21.1. It adjusts the
 
 ## Behavior and limits
 
-The mixin changes only the first `Stream.filter` in `ServerChunkLoadingManager.save(boolean)`, used by the shutdown flush. It does not bypass vanilla's eligible-chunk type filter or the actual chunk-save routine. A dedicated 1.21.1 test server completed startup and shutdown, and reported that all chunks were saved. This basic lifecycle check does not reproduce every condition behind MC-224729.
+The mixin changes only the first `Stream.filter` in `ServerChunkLoadingManager.save(boolean)`, used by the shutdown flush. It does not bypass vanilla's eligible-chunk type filter or the actual chunk-save routine. In an isolated dedicated-server run, Minecraft reached the startup `Done` marker and the shutdown log reported all chunks saved in all three dimensions. The Gradle `runServer` task then reported exit status 130 after those shutdown messages, so this is log-level startup and save evidence, not a zero-exit Gradle task result. The smoke check does not reproduce every condition behind MC-224729.
 
 ## Attribution and license
 
