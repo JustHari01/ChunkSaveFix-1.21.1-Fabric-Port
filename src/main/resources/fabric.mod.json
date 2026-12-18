@@ -3,7 +3,7 @@
   "id": "${mod_id}",
   "version": "${version}",
   "name": "Chunk Save Fix (UNOFFICIAL)",
-  "description": "An unofficial Fabric 1.21.1 port of Chunk Save Fix. Keeps eligible in-progress chunks in the shutdown save pass while retaining vanilla chunk-type and disk-write checks.",
+  "description": "An unofficial Fabric 1.21.1 port of Chunk Save Fix. Includes inaccessible holders and proto-chunks in the shutdown flush while retaining vanilla save checks.",
   "authors": [
     "Hari",
     "Askaban",

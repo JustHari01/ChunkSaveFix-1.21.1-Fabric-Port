@@ -1,6 +1,6 @@
 # Chunk Save Fix (UNOFFICIAL) — Fabric 1.21.1
 
-An unofficial Fabric port of Chunk Save Fix for Minecraft 1.21.1. It adjusts the server's shutdown flush so chunks rejected by vanilla's `isAccessible` predicate still reach the existing chunk-type and save checks. The normal chunk-save method remains responsible for writing data to disk.
+An unofficial Fabric port of Chunk Save Fix for Minecraft 1.21.1. It adjusts the server's shutdown flush so inaccessible chunk holders and proto-chunks can reach the normal chunk-save routine. Vanilla's checks for existing level chunks and disk writes remain in place.
 
 ## Compatibility
 
@@ -11,7 +11,7 @@ An unofficial Fabric port of Chunk Save Fix for Minecraft 1.21.1. It adjusts the
 
 ## Behavior and limits
 
-The mixin changes only the first `Stream.filter` in `ServerChunkLoadingManager.save(boolean)`, used by the shutdown flush. It does not bypass vanilla's eligible-chunk type filter or the actual chunk-save routine. In an isolated dedicated-server run, Minecraft reached the startup `Done` marker and the shutdown log reported all chunks saved in all three dimensions. The Gradle `runServer` task then reported exit status 130 after those shutdown messages, so this is log-level startup and save evidence, not a zero-exit Gradle task result. The smoke check does not reproduce every condition behind MC-224729.
+The mixin changes the first two `Stream.filter` predicates in `ServerChunkLoadingManager.save(boolean)`, used by the shutdown flush. It includes inaccessible holders and `ProtoChunk` instances alongside the types vanilla already accepts. The per-chunk save routine retains its checks for existing level chunks, empty chunks and whether data needs saving. Two isolated dedicated-server runs started and stopped with exit status zero. A block placed in a force-loaded chunk survived shutdown and restart. The logs report saves in all three dimensions. The test does not reproduce every condition behind MC-224729 or independently establish that the proto-chunk branch fixes it. Keep world backups.
 
 ## Attribution and license
 
