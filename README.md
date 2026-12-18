@@ -13,6 +13,8 @@ An unofficial Fabric port of Chunk Save Fix for Minecraft 1.21.1. It adjusts the
 
 The mixin changes the first two `Stream.filter` predicates in `ServerChunkLoadingManager.save(boolean)`, used by the shutdown flush. It includes inaccessible holders and `ProtoChunk` instances alongside the types vanilla already accepts. The per-chunk save routine retains its checks for existing level chunks, empty chunks and whether data needs saving. Two isolated dedicated-server runs started and stopped with exit status zero. A block placed in a force-loaded chunk survived shutdown and restart. The logs report saves in all three dimensions. The test does not reproduce every condition behind MC-224729 or independently establish that the proto-chunk branch fixes it. Keep world backups.
 
+An additional isolated runtime probe checked the applied mixin's predicate with a proto-chunk, a world chunk, a wrapper proto-chunk and null. The probe passed. It is not included in the distributed JAR.
+
 ## Attribution and license
 
 The original Chunk Saving Fix is by SuperCoder79 and is licensed under MIT: <https://github.com/jaskarth/chunksavingfix-fabric>. The 1.20.1 Chunk Save Fix project is published by Askaban, credits elocindev for coding that port, and lists MIT: <https://www.curseforge.com/minecraft/mc-mods/chunk-save-fix>. This 1.21.1 port retains those credits and the MIT notice in `LICENSE`.
