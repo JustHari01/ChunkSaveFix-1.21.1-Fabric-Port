@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"chunksavefix_probe","version":"1.0.0","name":"Chunk Save Fix isolated probe","environment":"server","entrypoints":{"main":["io.github.justhari.test.ChunkSaveProbe"]},"depends":{"chunksavefix_unofficial":"*","minecraft":"1.21.1"}}

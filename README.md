@@ -15,6 +15,8 @@ The mixin changes the first two `Stream.filter` predicates in `ServerChunkLoadin
 
 An additional isolated runtime probe checked the applied mixin's predicate with a proto-chunk, a world chunk, a wrapper proto-chunk and null. The probe passed. It is not included in the distributed JAR.
 
+The separate `qa` project contains this probe. After building the release JAR, run `./gradlew -p qa runServer -x downloadAssets`. It prints `CHUNKSAVE_PROBE_PASS` and exits before opening a world.
+
 ## Attribution and license
 
 The original Chunk Saving Fix is by SuperCoder79 and is licensed under MIT: <https://github.com/jaskarth/chunksavingfix-fabric>. The 1.20.1 Chunk Save Fix project is published by Askaban, credits elocindev for coding that port, and lists MIT: <https://www.curseforge.com/minecraft/mc-mods/chunk-save-fix>. This 1.21.1 port retains those credits and the MIT notice in `LICENSE`.

@@ -1,5 +1,6 @@
 .gradle/
 build/
+qa/isolated-server/
 run/
 logs/
 crash-reports/
