@@ -23,4 +23,3 @@ The original Chunk Saving Fix is by SuperCoder79 and is licensed under MIT: <htt
 
 Port source: <https://github.com/JustHari01/ChunkSaveFix-1.21.1-Fabric-Port>
 
-AI tools assisted with adapting the mixin for Minecraft 1.21.1, creating the project icon, and preparing project metadata and documentation.
